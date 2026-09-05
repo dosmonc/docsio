@@ -1,0 +1,13 @@
+{
+  "label": "Resources",
+  "position": 5,
+  "collapsible": false,
+  "collapsed": false,
+  "customProps": {
+    "icon": "file-text"
+  },
+  "link": {
+    "type": "generated-index",
+    "description": "Checklists, tools, and frequently asked questions."
+  }
+}

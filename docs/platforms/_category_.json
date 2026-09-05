@@ -1,0 +1,13 @@
+{
+  "label": "Platforms",
+  "position": 3,
+  "collapsible": false,
+  "collapsed": false,
+  "customProps": {
+    "icon": "chat-circle-text"
+  },
+  "link": {
+    "type": "generated-index",
+    "description": "Optimize for ChatGPT, Perplexity, Google AI, and other AI platforms."
+  }
+}

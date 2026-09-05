@@ -1,0 +1,13 @@
+{
+  "label": "Core Concepts",
+  "position": 2,
+  "collapsible": false,
+  "collapsed": false,
+  "customProps": {
+    "icon": "book-open"
+  },
+  "link": {
+    "type": "generated-index",
+    "description": "Deep dive into GEO concepts, entity signals, citations, and measurement."
+  }
+}

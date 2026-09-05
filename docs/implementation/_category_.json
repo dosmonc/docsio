@@ -1,0 +1,13 @@
+{
+  "label": "Implementation",
+  "position": 4,
+  "collapsible": false,
+  "collapsed": false,
+  "customProps": {
+    "icon": "code"
+  },
+  "link": {
+    "type": "generated-index",
+    "description": "Step-by-step guides for schema, citations, reviews, and technical setup."
+  }
+}
