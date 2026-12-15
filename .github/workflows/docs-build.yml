@@ -1,0 +1,34 @@
+name: Docs static build
+
+on:
+  pull_request:
+    paths:
+      - 'cloudflare-build.py'
+      - 'requirements.txt'
+      - 'migration/**'
+      - 'docs/**'
+      - '.github/workflows/docs-build.yml'
+  push:
+    branches:
+      - docs-owned-cloudflare-migration-2026-12
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python3 -m pip install -r requirements.txt
+      - name: Build docs
+        run: python3 cloudflare-build.py
+      - name: Check critical paths
+        run: |
+          test -s dist/index.html
+          test -s dist/docs/getting-started/three-layer-method.html
+          test -s dist/docs/core-concepts/visibility-scorecard.html
+          test -s dist/docs/company/current-services.html
+          test -s dist/sitemap.xml
+          grep -q 'The Moncrieff Method' dist/docs/getting-started/three-layer-method.html
