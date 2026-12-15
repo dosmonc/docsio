@@ -129,7 +129,7 @@ def strip_text(s):
 
 def html_page(p):
     slug, title, desc = p["slug"], p["title"], p["description"]
-    canonical = DOMAIN + slug_url(slug)
+    canonical = DOMAIN + ("/" if slug == "docs/intro" else slug_url(slug))
     title_tag = title + " | RankOps Docs" if slug else "RankOps Documentation | SEO, AEO, GEO & Entity Engineering"
     text_body = safe_article(p["markdown"])
     if slug:
@@ -225,6 +225,7 @@ const toggle=document.getElementById("nav-toggle"),sidebar=document.getElementBy
 toggle?.addEventListener("click",()=>{const open=sidebar.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
 """, encoding="utf-8")
 (OUT / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n", encoding="utf-8")
+(OUT / "_redirects").write_text("/moncrieff-method /docs/getting-started/three-layer-method 301\n/moncrieff-method/ /docs/getting-started/three-layer-method 301\n", encoding="utf-8")
 (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+DOMAIN+"/sitemap.xml\n", encoding="utf-8")
 urls = [DOMAIN + slug_url(s) for s in sorted(pages)]
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
