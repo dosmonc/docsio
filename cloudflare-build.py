@@ -69,6 +69,18 @@ for slug, item in OVERRIDES.items():
     pages[slug].update(item)
     pages[slug]["migrated"] = True
 
+# Preserve Docsio category URLs that old pages link to.
+for label, entries in GROUPS:
+    category_slug = "docs/category/" + label.lower().replace(" ", "-")
+    links = ["- [" + pages[s]["title"] + "](" + slug_url(s) + ")" for s in entries if s in pages]
+    pages[category_slug] = {
+        "slug": category_slug,
+        "title": label,
+        "description": "RankOps " + label.lower() + " documentation, concepts and implementation references.",
+        "markdown": "Browse RankOps documentation in the " + label.lower() + " category.\\n\\n" + "\\n".join(links),
+        "migrated": True
+    }
+
 pages[""] = {
     "slug": "",
     "title": "RankOps Documentation",
