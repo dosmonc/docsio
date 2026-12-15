@@ -28,10 +28,10 @@ GROUPS = [
                        "docs/core-concepts/visibility-scorecard",
                        "docs/core-concepts/entity-signals",
                        "docs/core-concepts/citation-consistency",
-                       "docs/core-concepts/neighborhood-pages"]),
+                       "docs/core-concepts/neighborhood-pages","docs/core-concepts/ai-data-plumbing"]),
     ("Platforms", ["docs/platforms/chatgpt-readiness",
                    "docs/platforms/perplexity-citations",
-                   "docs/platforms/google-ai-overviews"]),
+                   "docs/platforms/google-ai-overviews","docs/platforms/apple-intelligence"]),
     ("Implementation", ["docs/implementation/schema-markup",
                         "docs/implementation/review-engineering",
                         "docs/implementation/citation-cleanup"]),
@@ -72,12 +72,12 @@ for slug, item in OVERRIDES.items():
 # Preserve Docsio category URLs that old pages link to.
 for label, entries in GROUPS:
     category_slug = "docs/category/" + label.lower().replace(" ", "-")
-    links = ["- [" + pages[s]["title"] + "](" + slug_url(s) + ")" for s in entries if s in pages]
+    links = ["- [" + pages[s]["title"] + "](" + "/" + s + ")" for s in entries if s in pages]
     pages[category_slug] = {
         "slug": category_slug,
         "title": label,
         "description": "RankOps " + label.lower() + " documentation, concepts and implementation references.",
-        "markdown": "Browse RankOps documentation in the " + label.lower() + " category.\\n\\n" + "\\n".join(links),
+        "markdown": "Browse RankOps documentation in the " + label.lower() + " category.\n\n" + "\n".join(links),
         "migrated": True
     }
 
